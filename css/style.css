@@ -59,6 +59,7 @@
   .icons a { color: var(--muted); text-decoration: none; line-height: 1; transition: color 150ms ease; }
   .icons a:hover { color: var(--accent); }
   .icons__label { display: none; }
+  .contact--print { display: none; }
   .downloads { display: inline-flex; align-items: center; }
   .downloads__options { display: flex; border: 1px solid var(--accent); border-radius: 4px; }
   .download-button {
