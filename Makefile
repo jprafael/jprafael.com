@@ -1,8 +1,14 @@
 PYTHON ?= python3
 
-.PHONY: pdf
+.PHONY: pdf pdf-detailed pdf-condensed
 
-# Render index.html using its print stylesheet. Requires Chrome or Chromium;
+# Render both variants from index.html. Requires Chrome or Chromium;
 # set CHROME_BIN to override browser discovery.
 pdf:
 	$(PYTHON) scripts/generate_pdf.py
+
+pdf-detailed:
+	$(PYTHON) scripts/generate_pdf.py --variant detailed
+
+pdf-condensed:
+	$(PYTHON) scripts/generate_pdf.py --variant condensed

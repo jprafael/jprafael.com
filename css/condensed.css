@@ -1,0 +1,37 @@
+
+@page { size: A4; margin: 14mm 16mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #202b2a; font: 9.5pt/1.36 "Segoe UI", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+a { color: inherit; text-decoration: none; }
+p { margin: 1.5mm 0 0; }
+header { display: grid; grid-template-columns: 1fr 27mm; gap: 8mm; border-top: 1.5pt solid #202b2a; border-bottom: .6pt solid #202b2a; padding: 4mm 0; }
+header img { width: 27mm; height: auto; }
+h1 { margin: 1mm 0 2mm; font: 30pt/1.08 Georgia,serif; letter-spacing: -.04em; }
+.eyebrow { margin: 0; color: #245c4e; font-size: 9pt; }
+.meta { color: #596562; font-size: 8.5pt; }
+.contacts { margin-top: 2mm; font-size: 8pt; line-height: 1.5; }
+.contacts a { display: block; }
+.profile { font: 10.5pt/1.4 Georgia,serif; margin: 3mm 0 4mm; }
+h2 { font-size: 8pt; color: #596562; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin: 3mm 0 2mm; padding-top: 2.5mm; border-top: .4pt solid #dce2df; }
+.heading { display: flex; justify-content: space-between; align-items: baseline; gap: 5mm; }
+.heading > span { flex-shrink: 0; color: #596562; font-size: 8pt; white-space: nowrap; }
+h3 { font-size: 10.5pt; line-height: 1.3; margin: 0; font-weight: 600; }
+h4 { font: 10.5pt/1.25 Georgia,serif; margin: 0; }
+.org { font-weight: 600; color: #245c4e; margin-top: .5mm; }
+.role { margin: 2.5mm 0; }
+.project { padding: 2.5mm 0; border-top: .4pt solid #dce2df; break-inside: avoid; }
+.skills { color: #596562; font-size: 8pt; line-height: 1.35; }
+.page-label { display: flex; justify-content: space-between; color: #596562; font-size: 8pt; padding-bottom: 2mm; border-bottom: .6pt solid #202b2a; margin-bottom: 3mm; }
+.sheet + .sheet { break-before: page; }
+.education { margin-top: 2mm; }
+.education article { margin-top: 2.5mm; break-inside: avoid; }
+.education h3 { font-size: 9.5pt; }
+footer { margin-top: 3mm; padding-top: 2mm; border-top: .4pt solid #dce2df; font-size: 8pt; color: #596562; text-align: right; }
+h2,h3,h4,.heading,.org { break-after: avoid; }
+.sheet + .sheet .project { padding: 1.5mm 0; }
+.sheet + .sheet .project p { margin-top: 1mm; }
+.sheet + .sheet .role { margin: 1.5mm 0; }
+.sheet + .sheet h2 { margin: 2mm 0 1.5mm; padding-top: 2mm; }
+.sheet + .sheet .education article { margin-top: 1.5mm; }
+.sheet + .sheet footer { margin-top: 2mm; }
+@media screen { body { background: #e9edeb; padding: 30px 0; } .sheet { width: 210mm; min-height: 297mm; padding: 14mm 16mm; margin: 0 auto 30px; background: white; } }

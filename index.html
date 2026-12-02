@@ -18,29 +18,37 @@
         <div class="hero__content">
           <p class="eyebrow">Data Scientist and Machine Learning Developer</p>
           <h1>João Rafael</h1>
-          <div class="hero__meta">
-            <span>Porto, Portugal</span>
-            <span>Available for hire</span>
+          <div class="hero__toolbar">
+            <div class="hero__meta">
+              <span>Porto, Portugal</span>
+              <span class="availability">Available for hire</span>
+            </div>
+            <div class="icons">
+              <a href="mailto:me@jprafael.com" title="email"><i class="icon-mail"></i><span class="icons__label">me@jprafael.com</span></a>
+              <a href="https://github.com/jprafael" title="github"><i class="icon-github-circled"></i><span class="icons__label">github.com/jprafael</span></a>
+              <a href="https://www.linkedin.com/in/jpmrafael/" title="linkedin"><i class="icon-linkedin"></i><span class="icons__label">linkedin.com/in/jpmrafael</span></a>
+            </div>
+            <div class="downloads" role="group" aria-label="Download CV">
+              <div class="downloads__options">
+                <a class="download-button" href="downloads/joao-rafael-cv-two-page.pdf" download="Joao-Rafael-CV-2-pages.pdf">2-page PDF</a>
+                <a class="download-button download-button--secondary" href="downloads/joao-rafael-cv.pdf" download="Joao-Rafael-CV-Detailed.pdf">Detailed PDF</a>
+              </div>
+            </div>
           </div>
-          <div class="icons">
-            <a href="mailto:me@jprafael.com" title="email"><i class="icon-mail"></i><span class="icons__label">me@jprafael.com</span></a>
-            <a href="https://github.com/jprafael" title="github"><i class="icon-github-circled"></i><span class="icons__label">github.com/jprafael</span></a>
-            <a href="https://www.linkedin.com/in/jpmrafael/" title="linkedin"><i class="icon-linkedin"></i><span class="icons__label">linkedin.com/in/jpmrafael</span></a>
-          </div>
-          <a class="download-button" href="downloads/joao-rafael-cv.pdf" download="Joao-Rafael-CV.pdf">Download CV (PDF)</a>
         </div>
         <div class="hero__photo">
           <img src="image/joao-rafael.jpg" alt="João Rafael" class="face" width="226" height="226" />
         </div>
       </header>
 
+      <!-- data-cv-summary stores the short PDF copy. data-cv-skills selects names from the full skills list. -->
       <main class="content">
        <section class="section">
         <h2>
          Profile
         </h2>
-        <p>
-         João is an applied data science specialist who bridges the gaps between business requirements, engineering constraints, and machine learning research. He leads the development of AI projects and has deployed products in multiple industries, including telco, retail, proptech and fintech. João has developed and implemented novel machine learning algorithms for research institutions and custom solutions for commercial clients.
+        <p data-cv-summary="Applied data science specialist bridging business requirements, engineering constraints, and machine learning research. Leads AI delivery across telco, retail, proptech, and fintech, from research and modeling to production systems.">
+         João is an applied data science specialist bridging between business requirements, engineering constraints, and machine learning research. He leads the development of AI projects and has deployed products in multiple industries, including telco, retail, proptech and fintech. João has developed and implemented novel machine learning algorithms for research institutions and custom solutions for commercial clients.
         </p>
        </section>
        <section class="section">
@@ -86,10 +94,10 @@
         <h2>
          Work Experience
         </h2>
-        <article class="entry">
+        <article class="entry" id="role-upper-delta" data-cv-summary="Founded a data science and ML consultancy. Led client and employee teams, mentored 20+ engineers and data scientists, supervised master’s research, and advised C-level executives.">
          <div class="entry__header">
           <h3>
-           Founder
+           Founder &amp; Principal Machine Learning Consultant
           </h3>
           <span>
            2018 – Present
@@ -122,7 +130,7 @@
           <h4>
            Projects
           </h4>
-          <article class="project" data-end="2026" data-start="2026" id="project-stocks">
+          <article class="project" data-end="2026" data-start="2026" id="project-stocks" data-cv-summary="Built a stock-movement prediction platform combining technical indicators, proprietary datasets, financial statements, earnings data, and third-party feeds, supported by automated ingestion and a scalable data lake.">
            <div class="project__header">
             <h5>
              Quantitative Stock Movement Prediction and Automated Trading Infrastructure
@@ -139,9 +147,9 @@
            <p>
             The project also included the design and implementation of a scalable data lake and automated ingestion pipelines to consolidate, process, and maintain structured and unstructured financial data.
            </p>
-           <p class="project__skills"><strong>Skills:</strong> Python, Predictive Modeling, Quantitative Finance, Algorithmic Trading, Equity Market Data, Data Engineering, Data Lakes, API Integration, Machine Learning, Financial Modeling, ML Pipelines, Machine Learning Operations (MLOps)</p>
+           <p class="project__skills" data-cv-skills="Python, Predictive Modeling, Quantitative Finance, Data Engineering, Machine Learning Operations (MLOps)"><strong>Skills:</strong> Python, Predictive Modeling, Quantitative Finance, Algorithmic Trading, Equity Market Data, Data Engineering, Data Lakes, API Integration, Machine Learning, Financial Modeling, ML Pipelines, Machine Learning Operations (MLOps)</p>
           </article>
-          <article class="project" data-end="2025" data-start="2025" id="project-agentic-marketplace">
+          <article class="project" data-end="2025" data-start="2025" id="project-agentic-marketplace" data-cv-summary="Developed contractor retrieval by location and experience, LLM-based reranking, and proposal drafting with the product team.">
            <div class="project__header">
             <h5>
              Agentic AI System for Marketplace Matching
@@ -155,9 +163,9 @@
            <p>
             Worked with the product team to retrieve contractors by location and experience, rerank them using LLM match scores, and draft proposals for clients and contractors.
            </p>
-           <p class="project__skills"><strong>Skills:</strong> Python, AI Agents, Large Language Models (LLMs), Prompt Engineering, Document Parsing, PDF, Optimization, Generative Artificial Intelligence (GenAI), OpenAI API, Transformer Models</p>
+           <p class="project__skills" data-cv-skills="Python, AI Agents, Large Language Models (LLMs), Prompt Engineering, OpenAI API"><strong>Skills:</strong> Python, AI Agents, Large Language Models (LLMs), Prompt Engineering, Document Parsing, PDF, Optimization, Generative Artificial Intelligence (GenAI), OpenAI API, Transformer Models</p>
           </article>
-          <article class="project" data-end="2025" data-start="2024" id="project-agentic-sales">
+          <article class="project" data-end="2025" data-start="2024" id="project-agentic-sales" data-cv-summary="Built a concierge assistant using calls, email, SMS, CRM, and product data to update records, prioritize work, suggest next steps, and schedule calls through Slack and in-product chat.">
            <div class="project__header">
             <h5>
              Agentic AI Workflows for Sales
@@ -175,9 +183,9 @@
            <p>
             Built an automated concierge assistant incorporating client call transcripts, multi-party emails, SMS, push notifications, and CRM data to maintain CRM records, prioritize work for human teams, suggest next steps, and facilitate common actions such as call scheduling through Slack and in-product chat interfaces.
            </p>
-           <p class="project__skills"><strong>Skills:</strong> Python, AI Agents, Large Language Models (LLMs), Prompt Engineering, API Integration, AI Evaluation, Web Dashboards, Generative Artificial Intelligence (GenAI), OpenAI API, Transformer Models, Customer Experience</p>
+           <p class="project__skills" data-cv-skills="Python, AI Agents, API Integration, AI Evaluation"><strong>Skills:</strong> Python, AI Agents, Large Language Models (LLMs), Prompt Engineering, API Integration, AI Evaluation, Web Dashboards, Generative Artificial Intelligence (GenAI), OpenAI API, Transformer Models, Customer Experience</p>
           </article>
-          <article class="project" data-end="2025" data-start="2021" id="project-lake">
+          <article class="project" data-end="2025" data-start="2021" id="project-lake" data-cv-summary="Designed and maintained an AWS data lake for bulk and streaming ingestion from brokers, SaaS tools, operational logs, and APIs, serving product, operations, analytics, and AI.">
            <div class="project__header">
             <h5>
              Data Lake Implementation in AWS
@@ -198,9 +206,9 @@
            <p>
             The data lake supported both bulk and streaming data ingestion from various sources, including data brokers, product usage, SaaS services, operational logs, and APIs. I ensured data cleanup and transformation processes were in place to meet both operational and analytical requirements effectively.
            </p>
-           <p class="project__skills"><strong>Skills:</strong> Python, SQL, Amazon Web Services (AWS), Amazon S3, Amazon Athena, Apache Airflow, AWS Lambda, Data Engineering, Data Lakes, Distributed Systems, API Integration</p>
+           <p class="project__skills" data-cv-skills="Python, SQL, Amazon S3, Amazon Athena, Apache Airflow, AWS Lambda, Distributed Systems"><strong>Skills:</strong> Python, SQL, Amazon Web Services (AWS), Amazon S3, Amazon Athena, Apache Airflow, AWS Lambda, Data Engineering, Data Lakes, Distributed Systems, API Integration</p>
           </article>
-          <article class="project" data-end="2022" data-start="2021" id="project-valuation">
+          <article class="project" data-end="2022" data-start="2021" id="project-valuation" data-cv-summary="Deployed and improved valuations for 140M+ US properties using continuously updated tax, census, permit, and satellite data, with what-if scenarios for renovation advice.">
            <div class="project__header">
             <h5>
              Automated Valuation Model for Real Estate
@@ -218,9 +226,9 @@
            <p>
             Developed, deployed, monitored, and improved an in-house valuation model for over 140 million US real estate properties. The pipeline integrated continuously updated data sources, including tax, census, permits, and satellite data, among others. Additionally, it allowed for the simulation of what-if scenarios, which powered the client's primary renovation advisory business.
            </p>
-           <p class="project__skills"><strong>Skills:</strong> Python, SQL, PostgreSQL, Predictive Modeling, ML Pipelines, Asset Valuation, Real Estate, Counterfactual Analysis, Machine Learning, Machine Learning Operations (MLOps)</p>
+           <p class="project__skills" data-cv-skills="Python, SQL, PostgreSQL, Predictive Modeling, Machine Learning Operations (MLOps)"><strong>Skills:</strong> Python, SQL, PostgreSQL, Predictive Modeling, ML Pipelines, Asset Valuation, Real Estate, Counterfactual Analysis, Machine Learning, Machine Learning Operations (MLOps)</p>
           </article>
-          <article class="project" data-end="2021" data-start="2020" id="project-qos">
+          <article class="project" data-end="2021" data-start="2020" id="project-qos" data-cv-summary="Built anomaly detection and prediction across 2M+ telecom devices using network metrics and logs. Reported issues to engineering; 98% of surveyed customers confirmed the findings.">
            <div class="project__header">
             <h5>
              Quality of Service Degradation Prediction
@@ -247,9 +255,9 @@
            <p>
             Throughout this project, several distinct patterns were discovered in the data and relayed to the company's engineering team to fix. Additionally, a survey was conducted, contacting the clients who were most likely to be facing problems, and 98% confirmed our findings.
            </p>
-           <p class="project__skills"><strong>Skills:</strong> Python, PySpark, Java, Anomaly Detection, Predictive Modeling, Distributed Computing, Network Topology, Data Engineering, FTTH</p>
+           <p class="project__skills" data-cv-skills="Python, PySpark, Java, Anomaly Detection, Distributed Computing"><strong>Skills:</strong> Python, PySpark, Java, Anomaly Detection, Predictive Modeling, Distributed Computing, Network Topology, Data Engineering, FTTH</p>
           </article>
-          <article class="project" data-end="2021" data-start="2020" id="project-rooftop">
+          <article class="project" data-end="2021" data-start="2020" id="project-rooftop" data-cv-summary="Used satellite images and building footprints to locate rooftop solar sites. Delivered the initial milestone in two weeks, outperforming individual human labels.">
            <div class="project__header">
             <h5>
              Rooftop Obstacle Detection for Solar Panel Company
@@ -267,9 +275,9 @@
            <p>
             A computer vision project that used satellite images and official records of building footprints to detect viable locations for solar panel placement on rooftops. I completed the initial milestone of the project in two weeks, and it outperformed existing individual human labels.
            </p>
-           <p class="project__skills"><strong>Skills:</strong> Python, Computer Vision</p>
+           <p class="project__skills" data-cv-skills="Python, Computer Vision"><strong>Skills:</strong> Python, Computer Vision</p>
           </article>
-          <article class="project" data-end="2020" data-start="2020" id="project-sales">
+          <article class="project" data-end="2020" data-start="2020" id="project-sales" data-cv-summary="Forecast three-month SKU-level demand at each point of sale, enriched with weather, demographic, and event data, and delivered a geographic dashboard.">
            <div class="project__header">
             <h5>
              Sales Forecast for a Beverage Company
@@ -286,9 +294,9 @@
            <p>
             I implemented the project, which included discussions with the client data and product teams to understand and clean data issues. Datasets were enriched with external data sources for weather, demographics, and events. The final deliverable included a dashboard where the client could visualize the data geographically and uncover patterns across locations and time spans.
            </p>
-           <p class="project__skills"><strong>Skills:</strong> Python, Time Series Forecasting, Demand Forecasting, Data Engineering, Web Dashboards, Predictive Modeling</p>
+           <p class="project__skills" data-cv-skills="Python, Time Series Forecasting, Data Engineering, Web Dashboards"><strong>Skills:</strong> Python, Time Series Forecasting, Demand Forecasting, Data Engineering, Web Dashboards, Predictive Modeling</p>
           </article>
-          <article class="project" data-end="2020" data-start="2018" id="project-recommendation">
+          <article class="project" data-end="2020" data-start="2018" id="project-recommendation" data-cv-summary="Built content-based telecom upsell recommendations using usage, billing, interactions, and demographics. A/B tests showed a statistically significant increase in ARPU.">
            <div class="project__header">
             <h5>
              Product Recommendation System
@@ -309,14 +317,14 @@
            <p>
             I developed this system from scratch. A content-based approach was used to incorporate information from multiple domains, including product usage, billing information, previous customer interactions, and demographics, as well as product characteristics and price points. The recommendations were measured against the previous strategy in A/B tests, and a statistically significant increase in average revenue per user (ARPU) was achieved.
            </p>
-           <p class="project__skills"><strong>Skills:</strong> Python, Recommendation Systems, Machine Learning, Data Engineering, Predictive Modeling</p>
+           <p class="project__skills" data-cv-skills="Python, Recommendation Systems, Machine Learning"><strong>Skills:</strong> Python, Recommendation Systems, Machine Learning, Data Engineering, Predictive Modeling</p>
           </article>
          </div>
         </article>
-        <article class="entry">
+        <article class="entry" id="role-powercall" data-cv-summary="Led call-center optimization from proof of concept to production: infrastructure, ETL, predictive contact timing, global call ordering, dashboards, and client integration. Increased client reach by 15% for selected campaigns.">
          <div class="entry__header">
           <h3>
-           Co-founder
+           Co-founder &amp; Technical Lead
           </h3>
           <span>
            2020 – 2024
@@ -358,11 +366,11 @@
            <p>
             This project drove a 15% increase in client reach for the selected marketing campaigns. It was showcased as a case study for the data science community and presented to an audience of 80+ data scientists, industry players, and C-level executives.
            </p>
-           <p class="project__skills"><strong>Skills:</strong> Python, Machine Learning, Optimization, Apache Spark, Amazon Web Services (AWS), ML Pipelines, CI/CD Pipelines, Web Dashboards, Call Centers, Software Project Management, API Integration, Customer Experience</p>
+           <p class="project__skills" data-cv-skills="Python, Machine Learning, Optimization, Amazon Web Services (AWS), Apache Spark, CI/CD Pipelines"><strong>Skills:</strong> Python, Machine Learning, Optimization, Apache Spark, Amazon Web Services (AWS), ML Pipelines, CI/CD Pipelines, Web Dashboards, Call Centers, Software Project Management, API Integration, Customer Experience</p>
           </article>
          </div>
         </article>
-        <article class="entry">
+        <article class="entry" id="role-feedzai" data-cv-summary="Built core ML tooling and improved algorithms. Led a multimillion-dollar real-time fraud detection deployment with strict latency and availability requirements, coordinating architecture, client delivery, code quality, and engineer coaching.">
          <div class="entry__header">
           <h3>
            Senior Software Engineer
@@ -407,11 +415,11 @@
            <p>
             In addition to defining the solution's architecture, I coordinated and communicated requirements, progress, and deadlines across the client's technical staff, the company's project managers, and internal product engineering and research teams; ensured high-quality code and documentation, and coached each team member through one-on-one meetings.
            </p>
-           <p class="project__skills"><strong>Skills:</strong> Java, Scala, Machine Learning, Fraud Prevention, Distributed Systems, Solution Architecture, API Integration, ML Pipelines, CI/CD Pipelines, Software Project Management, Algorithms, Machine Learning Operations (MLOps)</p>
+           <p class="project__skills" data-cv-skills="Java, Scala, Machine Learning, Distributed Systems, Solution Architecture"><strong>Skills:</strong> Java, Scala, Machine Learning, Fraud Prevention, Distributed Systems, Solution Architecture, API Integration, ML Pipelines, CI/CD Pipelines, Software Project Management, Algorithms, Machine Learning Operations (MLOps)</p>
           </article>
          </div>
         </article>
-        <article class="entry">
+        <article class="entry" id="role-coimbra" data-cv-summary="Built automatic parallelization for Java using granular dependency detection and work-stealing scheduling. Co-authored papers in the International Journal of Parallel Programming and at Euro-Par.">
          <div class="entry__header">
           <h3>
            Researcher
@@ -425,7 +433,7 @@
          </p>
          <ul><li>Co-authored two scientific papers for the International Journal of Parallel Programming and the Euro-Par Conference on parallel and distributed computing.</li></ul>
          <div class="entry__projects"><h4>Projects</h4>
-          <article class="project" id="project-parallelization"><div class="project__header"><h5>Automatic Parallelization of Java Applications</h5></div><p>Implemented a framework for automatic parallelization of existing Java applications by detecting data dependencies at a granular level and scheduling execution with a work-stealing algorithm.</p><p class="project__skills"><strong>Skills:</strong> Java, Parallel Programming, High-performance Computing (HPC), Distributed Computing, Algorithms, Optimization</p></article>
+          <article class="project" id="project-parallelization"><div class="project__header"><h5>Automatic Parallelization of Java Applications</h5></div><p>Implemented a framework for automatic parallelization of existing Java applications by detecting data dependencies at a granular level and scheduling execution with a work-stealing algorithm.</p><p class="project__skills" data-cv-skills="Java, Parallel Programming, High-performance Computing (HPC), Algorithms"><strong>Skills:</strong> Java, Parallel Programming, High-performance Computing (HPC), Distributed Computing, Algorithms, Optimization</p></article>
          </div>
         </article>
        </section>
@@ -506,6 +514,7 @@
       </main>
     </div>
 
+    <script src="scripts/condensed-cv.js" defer></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-53097832-1"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
