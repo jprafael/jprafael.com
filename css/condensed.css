@@ -28,9 +28,9 @@ h4 { font: 10.5pt/1.25 Georgia,serif; margin: 0; }
 .education h3 { font-size: 9.5pt; }
 footer { margin-top: 3mm; padding-top: 2mm; border-top: .4pt solid #dce2df; font-size: 8pt; color: #596562; text-align: right; }
 h2,h3,h4,.heading,.org { break-after: avoid; }
-.sheet + .sheet .project { padding: 1.5mm 0; }
+.sheet + .sheet .project { padding: 1mm 0; }
 .sheet + .sheet .project p { margin-top: 1mm; }
-.sheet + .sheet .role { margin: 1.5mm 0; }
+.sheet + .sheet .role { margin: 1mm 0; }
 .sheet + .sheet h2 { margin: 2mm 0 1.5mm; padding-top: 2mm; }
 .sheet + .sheet .education article { margin-top: 1.5mm; }
 .sheet + .sheet footer { margin-top: 2mm; }
