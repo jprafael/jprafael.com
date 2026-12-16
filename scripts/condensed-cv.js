@@ -64,19 +64,21 @@
   const first = element('section', '', 'sheet');
   const header = element('header');
   const identity = element('div');
+  const meta = element('p', '', 'meta');
+  meta.append(...Array.from(document.querySelectorAll('.hero__meta span'), (item) => item.cloneNode(true)));
   identity.append(
     element('p', text(document.querySelector('.eyebrow')), 'eyebrow'),
     element('h1', name),
-    element('p', [...document.querySelectorAll('.hero__meta span')].map(text).join(' · '), 'meta'),
+    meta,
   );
   const contacts = element('div', '', 'contacts');
   for (const original of document.querySelectorAll('.icons a')) {
-    const link = element('a', original.getAttribute('href').replace(/^mailto:/, ''));
+    const link = element('a', text(original.querySelector('.icons__label')));
     link.href = original.href;
+    link.prepend(original.querySelector('i, .contact-icon').cloneNode(true));
     contacts.append(link);
   }
-  identity.append(contacts);
-  header.append(identity, document.querySelector('.face').cloneNode(true));
+  header.append(identity, contacts, document.querySelector('.face').cloneNode(true));
   const upperDelta = document.getElementById('role-upper-delta');
   const projects = [...upperDelta.querySelectorAll('.project')];
   first.append(
@@ -86,7 +88,6 @@
     role(upperDelta),
     element('h2', `Recent projects · ${text(upperDelta.querySelector('.entry__org'))}`),
     ...projects.slice(0, 7).map(project),
-    element('footer', `${name} · 1 / 2`),
   );
 
   const second = element('section', '', 'sheet');
@@ -96,7 +97,9 @@
   second.append(...projects.slice(7).map(project), element('h2', 'Additional experience'));
   for (const id of ['role-powercall', 'role-feedzai']) {
     const original = document.getElementById(id);
-    second.append(role(original), skills(original.querySelector('.project__skills')));
+    second.append(role(original));
+    const roleSkills = original.querySelector('.project__skills');
+    if (roleSkills) second.append(skills(roleSkills));
   }
   second.append(element('h2', 'Academic Appointments'));
   const academic = element('div', '', 'academic');
@@ -130,10 +133,11 @@
     throw new Error(`Missing condensed phrase: ${phrase}`);
   };
   linkPhrase(researchEntry, 'University of Coimbra', research.querySelector('a[href="http://www.uc.pt/en"]'));
+  for (const sourceLink of document.querySelectorAll('#role-feedzai li a')) {
+    linkPhrase(second, text(sourceLink), sourceLink);
+  }
   linkPhrase(researchEntry, 'CISUC', research.querySelector('a[href="https://cisuc.dei.uc.pt"]'));
   linkPhrase(researchEntry, 'Aeminium runtime', research.querySelector('a[href="https://github.com/organizations/AEminium"]'));
-  linkPhrase(researchEntry, 'CMU-PT/SE/0038/2008', research.querySelector('a[href*="idProjecto"]'));
-  linkPhrase(researchEntry, 'Prof. Bruno Miguel Brás Cabral', research.querySelector('a[href*="bcabral"]'));
   linkPhrase(internEntry, 'UT Austin', internship.querySelector('.entry__org a'));
   linkPhrase(internEntry, 'UT Austin | Portugal', internship.querySelector('p:not(.entry__org) a'));
   academic.append(researchEntry, internEntry);
@@ -194,12 +198,14 @@
   const interests = element('div', '', 'interests');
   const biology = element('article');
   const biologySource = document.getElementById('interest-biology');
-  biology.append(heading('Essential Molecular Biology', text(biologySource.querySelector('.entry__header > span'))), element('p', summary(biologySource)));
+  const biologyCopy = element('p');
+  biologyCopy.append(biologySource.querySelector('.entry__org a').cloneNode(true), ` · ${summary(biologySource)}`);
+  biology.append(heading('Essential Molecular Biology', text(biologySource.querySelector('.entry__header > span'))), biologyCopy);
   linkPhrase(biology.querySelector('h3'), 'Essential Molecular Biology', biologySource.querySelector('.entry__header h3 a'));
-  linkPhrase(biology.querySelector('p'), 'University of Porto', biologySource.querySelector('.entry__org a'));
   const service = element('article');
-  service.append(element('h3', 'Student Representation'));
-  service.append(document.querySelector('#interest-service > p').cloneNode(true));
+  const serviceSource = document.getElementById('interest-service');
+  service.append(heading(text(serviceSource.querySelector('h3')), text(serviceSource.querySelector('.entry__header > span'))));
+  service.append(...Array.from(serviceSource.querySelectorAll(':scope > p'), (paragraph) => paragraph.cloneNode(true)));
   const boardgames = element('article');
   const boardgamesSource = document.getElementById('interest-boardgames');
   boardgames.append(heading(text(boardgamesSource.querySelector('h3')), text(boardgamesSource.querySelector('.entry__header > span'))));
@@ -218,11 +224,13 @@
   left.append(awards, element('h2', 'Languages'), element('p', 'Portuguese: C2 · English: C2 (CEFR; all skills).'));
   right.append(interests, element('h2', 'References Available For Contact'), references);
   supporting.append(left, right);
-  second.append(supporting, element('footer', `${name} · 2 / 2`));
+  second.append(supporting);
 
   // Build first, then replace: an incomplete summary fails without removing the
   // original CV, and all content remains escaped through textContent.
-  for (const stylesheet of document.querySelectorAll('link[rel="stylesheet"]')) stylesheet.disabled = true;
+  for (const stylesheet of document.querySelectorAll('link[rel="stylesheet"]')) {
+    if (!stylesheet.getAttribute('href').endsWith('fontelo-embedded.css')) stylesheet.disabled = true;
+  }
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
   stylesheet.href = 'css/condensed.css';

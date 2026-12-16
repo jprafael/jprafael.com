@@ -27,7 +27,7 @@
               <a href="mailto:me@jprafael.com" title="email"><i class="icon-mail"></i><span class="icons__label">me@jprafael.com</span></a>
               <a href="https://github.com/jprafael" title="github"><i class="icon-github-circled"></i><span class="icons__label">github.com/jprafael</span></a>
               <a href="https://www.linkedin.com/in/jpmrafael/" title="linkedin"><i class="icon-linkedin"></i><span class="icons__label">linkedin.com/in/jpmrafael</span></a>
-              <a class="contact--print" href="https://jprafael.com" title="website"><span class="icons__label">jprafael.com</span></a>
+              <a class="contact--print" href="https://jprafael.com" title="website"><svg class="contact-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5h14M5 17.5h14"/></svg><span class="icons__label">jprafael.com</span></a>
             </div>
             <div class="downloads" role="group" aria-label="Download CV">
               <div class="downloads__options">
@@ -159,7 +159,7 @@
            <p>
             The data lake supported both bulk and streaming data ingestion from various sources, including data brokers, product usage, SaaS services, operational logs, and APIs. I ensured data cleanup and transformation processes were in place to meet both operational and analytical requirements effectively.
            </p>
-           <p class="project__skills" data-cv-skills="Python, SQL, Amazon S3, Amazon Athena, Apache Airflow, AWS Lambda, Distributed Systems"><strong>Skills:</strong> Python, SQL, Amazon Web Services (AWS), Amazon S3, Amazon Athena, Apache Airflow, AWS Lambda, Data Engineering, Data Lakes, Distributed Systems, API Integration</p>
+           <p class="project__skills" data-cv-skills="Python, SQL, Amazon S3, Amazon Athena, Apache Airflow, AWS Lambda, Distributed Systems"><strong>Skills:</strong> Python, SQL, Amazon Web Services (AWS), Infrastructure as Code (IaC), Amazon S3, Amazon Athena, Apache Airflow, AWS Lambda, Data Engineering, Data Lakes, Distributed Systems, API Integration</p>
           </article>
           <article class="project" data-end="2022" data-start="2021" id="project-valuation" data-cv-summary="Deployed and improved valuations for 140M+ US properties using continuously updated tax, census, permit, and satellite data, with what-if scenarios for renovation advice.">
            <div class="project__header">
@@ -179,7 +179,7 @@
            <p>
             Developed, deployed, monitored, and improved an in-house valuation model for over 140 million US real estate properties. The pipeline integrated continuously updated data sources, including tax, census, permits, and satellite data, among others. Additionally, it allowed for the simulation of what-if scenarios, which powered the client's primary renovation advisory business.
            </p>
-           <p class="project__skills" data-cv-skills="Python, SQL, PostgreSQL, Predictive Modeling, Machine Learning Operations (MLOps)"><strong>Skills:</strong> Python, SQL, PostgreSQL, Predictive Modeling, ML Pipelines, Asset Valuation, Real Estate, Counterfactual Analysis, Machine Learning, Machine Learning Operations (MLOps)</p>
+           <p class="project__skills" data-cv-skills="Python, SQL, PostgreSQL, Predictive Modeling, Machine Learning Operations (MLOps)"><strong>Skills:</strong> Python, SQL, PostgreSQL, Predictive Modeling, ML Pipelines, Infrastructure as Code (IaC), Asset Valuation, Real Estate, Counterfactual Analysis, Machine Learning, Machine Learning Operations (MLOps)</p>
           </article>
           <article class="project" data-end="2021" data-start="2020" id="project-rooftop" data-cv-summary="Used satellite images and building footprints to locate rooftop solar sites. Delivered the initial milestone in two weeks, outperforming individual human labels.">
            <div class="project__header">
@@ -224,7 +224,7 @@
            <p>
             Throughout this project, several distinct patterns were discovered in the data and relayed to the company's engineering team to fix. Additionally, a survey was conducted, contacting the clients who were most likely to be facing problems, and 98% confirmed our findings.
            </p>
-           <p class="project__skills" data-cv-skills="Python, PySpark, Java, Anomaly Detection, Distributed Computing"><strong>Skills:</strong> Python, PySpark, Java, Anomaly Detection, Predictive Modeling, Distributed Computing, Network Topology, Data Engineering, FTTH</p>
+           <p class="project__skills" data-cv-skills="Python, PySpark, Java, Anomaly Detection, Distributed Computing"><strong>Skills:</strong> Python, PySpark, Java, Anomaly Detection, Predictive Modeling, Docker, Distributed Computing, Network Topology, Data Engineering, FTTH</p>
           </article>
           <article class="project" data-end="2020" data-start="2018" id="project-recommendation" data-cv-summary="Telecom recommendations: 28% higher incremental ARPU; 2.3× device-upgrade conversion for selected clients.">
            <div class="project__header">
@@ -287,43 +287,16 @@
           Powercall
          </p>
          <ul>
-          <li>
-           Led the technical implementation of the entire product, including infrastructure, ETL pipelines, machine learning models, and dashboards.
-          </li>
-          <li>
-           Co-founded Powercall, a company that delivers a call center optimization product. By using AI to identify the best hour to contact each customer, we improve call center operations with respect to answer rates, sales per client, and client reach.
-          </li>
-          <li>
-           Engaged with clients to showcase the product, set up pilot programs, discuss integration solutions, and finalize pricing options.
-          </li>
+          <li>Co-founded Powercall, an AI-powered product for optimizing outbound call center operations, improving answer rates, client reach, and sales per client.</li>
+          <li>Led development from proof of concept to production, including infrastructure, ETL pipelines, machine learning models, and dashboards. Established unit and integration tests, code linting, CI/CD, and code reviews to maintain code quality.</li>
+          <li>Developed models using sociodemographic information and call attempt histories to predict the best time to contact each customer, combined with global optimization of call ordering to maximize client reach and right-party answer rates.</li>
+          <li>Integrated multiple partner companies’ back-end systems and databases to collect the required data, and built dashboards to monitor system performance and business metrics.</li>
+          <li>Validated the product through a concurrent A/B test showing 32% fewer failed contact attempts, 15% more clients reached, and a 33% increase in end-to-end sales.</li>
+          <li>Worked directly with clients on product demonstrations, pilot programs, integration solutions, and pricing.</li>
          </ul>
-         <div class="entry__projects">
-          <h4>
-           Projects
-          </h4>
-          <article class="project" id="project-calls">
-           <div class="project__header">
-            <h5>
-             Call Center Optimization
-            </h5>
-           </div>
-           <p>
-            A service that optimizes call centers' outbound operations (e.g., marketing campaigns) by identifying the best time to call each client. The system uses sociodemographic information together with the history of past call attempts to predict the best time to contact each client. Additionally, a global optimization process is used to define the best order in which to call clients to maximize the operation's KPI performance (e.g., client reach or right-party answer rates).
-           </p>
-           <p>
-            The system communicates with multiple partner companies and accesses several back-end systems and databases to collect the necessary information. A dashboard was created to monitor both the system and the final business metrics.
-           </p>
-           <p>
-            I led the development of the process from proof-of-concept to production, ensuring correct development processes and code quality by means of unit and integration tests, code linters, CI/CD, and code reviews.
-           </p>
-           <p>
-            A concurrent A/B test showed a reduction of 32% in failed contact attempts, an increase in 15% of clients reached and a 33% increase in end-to-end sales.
-           </p>
-           <p class="project__skills" data-cv-skills="Python, Machine Learning, Optimization, Amazon Web Services (AWS), Apache Spark, CI/CD Pipelines"><strong>Skills:</strong> Python, Machine Learning, Optimization, Apache Spark, Amazon Web Services (AWS), ML Pipelines, CI/CD Pipelines, Web Dashboards, Call Centers, Software Project Management, API Integration, Customer Experience</p>
-          </article>
-         </div>
+         <p class="project__skills" data-cv-skills="Python, Machine Learning, Optimization, Amazon Web Services (AWS), Apache Spark, CI/CD Pipelines"><strong>Skills:</strong> Python, Machine Learning, Optimization, Apache Spark, Amazon Web Services (AWS), ML Pipelines, CI/CD Pipelines, Infrastructure as Code (IaC), Web Dashboards, Call Centers, Software Project Management, API Integration, Customer Experience</p>
         </article>
-        <article class="entry" id="role-feedzai" data-cv-summary="Built core ML tooling; led architecture and delivery of a multimillion-dollar real-time fraud detection system. Spent about half the project on extended on-site client deployments in India, New York, Atlanta and San Francisco.">
+        <article class="entry" id="role-feedzai" data-cv-summary="Built core ML tooling; technical lead and architect for a multimillion-dollar real-time fraud detection system. Delivered solutions for SIBS, First Data, JIO Wallet and Capital One, processing $1B+ daily; extensive on-site engagements in India, New York, Atlanta and San Francisco.">
          <div class="entry__header">
           <h3>
            Senior Software Engineer
@@ -336,55 +309,25 @@
           <a class="company-link" href="https://www.feedzai.com/"><img src="image/logos/feedzai.svg" alt="" width="376" height="111"><span class="company-link__name">Feedzai</span></a>
          </p>
          <ul>
-          <li>
-           Implemented a suite of data science tools that became part of the core product. Improved SOTA machine learning algorithms by conducting research and implementation, thereby improving results for all clients.
-          </li>
-          <li>
-           Played a key role in the delivery team that implemented fraud detection solutions for large banks, payment processors, and merchants, including First Data and JIO Wallet.
-          </li>
-          <li>
-           Served as the tech lead for a multimillion-dollar project, defining the solution's architecture. Coordinated and communicated requirements, progress, and deadlines across the client's technical staff and internal product and research teams.
-          </li>
-          <li>
-           Supervised the work of my team from a technical perspective, ensuring high-quality code and documentation.
-          </li>
-          <li>
-           Conducted regular one-on-one meetings with every team member to assess performance, future goals, culture match, and potential actions to improve their satisfaction within the team and the company.
-          </li>
+          <li>Implemented a suite of data science tools that became part of Feedzai’s core product, and researched and improved state-of-the-art machine learning algorithms used across its client base.</li>
+          <li>Played a key role in the delivery of fraud detection solutions for major banks, payment processors, and merchants, including <a href="https://www.sibs.com/">SIBS</a>, <a href="https://www.fiserv.com/en.html">First Data</a>, <a href="https://www.linkedin.com/company/jiomoney/">JIO Wallet</a> and <a href="https://www.capitalone.com/">Capital One</a>, processing over $1B daily in payments.</li>
+          <li>Served as technical lead and architect for a multimillion-dollar, real-time credit-card fraud detection system for one of the largest US payment processors. The system provided transaction scoring APIs with automated explanations, supporting multiple tenants and data centers under strict latency and high-availability requirements.</li>
+          <li>Coordinated requirements, progress, and delivery timelines across client technical teams, project managers, and internal product engineering and research teams.</li>
+          <li>Undertook extensive on-site client engagements across India, New York, Atlanta, and San Francisco throughout the project, collaborating directly with client teams on solution delivery and integration.</li>
+          <li>Led technical supervision, code and documentation quality, and regular one-on-one meetings covering performance, career development, team culture, and job satisfaction.</li>
          </ul>
-         <div class="entry__projects">
-          <h4>
-           Projects
-          </h4>
-          <article class="project" id="project-fraud">
-           <div class="project__header">
-            <h5>
-             Fraud Detection System
-            </h5>
-           </div>
-           <p>
-            A real-time credit-card fraud detection system for one of the largest payment processors in the US. This system offered the client an API for scoring transactions and a fraud score with automatic explanations for that score. This was a multi-datacenter and multi-tenant project with hard latency requirements and mandatory high-availability.
-           </p>
-           <p>
-            In addition to defining the solution's architecture, I coordinated and communicated requirements, progress, and deadlines across the client's technical staff, the company's project managers, and internal product engineering and research teams; ensured high-quality code and documentation, and coached each team member through one-on-one meetings.
-           </p>
-           <p>
-            I spent approximately half of the project's duration on extended on-site client deployments in India, New York, Atlanta, and San Francisco, working directly with client teams to deliver and integrate the fraud detection solutions.
-           </p>
-           <p class="project__skills" data-cv-skills="Java, Scala, Machine Learning, Distributed Systems, Solution Architecture"><strong>Skills:</strong> Java, Scala, Machine Learning, Fraud Prevention, Distributed Systems, Solution Architecture, API Integration, ML Pipelines, CI/CD Pipelines, Software Project Management, Algorithms, Machine Learning Operations (MLOps)</p>
-          </article>
-         </div>
+         <p class="project__skills" data-cv-skills="Java, Scala, Machine Learning, Distributed Systems, Solution Architecture"><strong>Skills:</strong> Java, Scala, Machine Learning, Fraud Prevention, Distributed Systems, Solution Architecture, API Integration, ML Pipelines, CI/CD Pipelines, Software Project Management, Algorithms, Machine Learning Operations (MLOps)</p>
         </article>
        </section>
        <section class="section section--academic" id="academic-appointments">
         <h2>Academic Appointments</h2>
-        <article class="entry" id="role-coimbra" data-cv-summary="Aeminium: Freeing Programmers from the Shackles of Sequentiality; analysis and compilation of sequential Java applications to the Aeminium runtime. Grant CMU-PT/SE/0038/2008; PI: Prof. Bruno Miguel Brás Cabral. Publications in parallel computing.">
+        <article class="entry" id="role-coimbra" data-cv-summary="Aeminium: Freeing Programmers from the Shackles of Sequentiality; analysis and compilation of sequential Java applications to the Aeminium runtime. Publications in parallel computing.">
          <div class="entry__header">
           <h3>
            Researcher
           </h3>
           <span>
-           June 2011 – June 2013
+           2011 – 2013
           </span>
          </div>
          <p class="entry__org">
@@ -406,6 +349,7 @@
        </section>
        <section class="section section--expertise" id="expertise">
         <h2>Expertise</h2>
+        <div class="expertise-columns">
         <div class="expertise-group">
          <h3>Mathematics</h3>
          <ul>
@@ -417,13 +361,14 @@
         <div class="expertise-group">
          <h3>Computer Science and Engineering</h3>
          <ul>
-          <li>Programming Languages and Compiler Theory</li>
-          <li>Algorithmics, Complexity Analysis, Optimization and Data Structures</li>
           <li>Distributed Systems, Scalability and High-Performance Computing</li>
+          <li>Algorithmics, Complexity Analysis, Optimization and Data Structures</li>
           <li>Signal Processing, Information Theory and Filter Design</li>
-          <li>Networking and Cryptography</li>
           <li>Big Data Processing and Automation</li>
           <li>Cloud Computing, SaaS and Integration</li>
+          <li>Infrastructure as Code, DevOps, CI/CD</li>
+          <li>Programming Languages and Compiler Theory</li>
+          <li>Networking and Cryptography</li>
           <li>AI Assisted Development</li>
          </ul>
         </div>
@@ -431,11 +376,25 @@
          <h3>Data Science and Artificial Intelligence</h3>
          <ul>
           <li>Experiment Design, A/B Testing, Statistical Analysis</li>
-          <li>Deep Learning, Computer Vision, LLMs, Agentic AI, Stable Diffusion</li>
+          <li>Deep Learning, Computer Vision, Stable Diffusion</li>
+          <li>LLMs, Agentic AI, RAGs,</li>
           <li>Reinforcement Learning</li>
           <li>Recommendation Systems</li>
           <li>Bayesian Optimization, MLE</li>
          </ul>
+        </div>
+        <div class="expertise-group">
+         <h3>Technologies</h3>
+         <ul>
+          <li>Python, SQL, Java, Scala</li>
+          <li>PyTorch, Pandas, Polars, XGBoost, scikit-learn</li>
+          <li>Apache Spark, Iceberg, Airflow, Hadoop, Trino, DuckDB</li>
+          <li>PostgreSQL, Oracle, Cassandra, DynamoDB</li>
+          <li>AWS S3, Athena, Lambda, EC2, ECS, SageMaker</li>
+          <li>Docker, Terraform, Pulumi</li>
+          <li>Git, VSCode, Codex, Claude</li>
+         </ul>
+        </div>
         </div>
        </section>
        <section class="section section--publications" id="publications">
@@ -545,7 +504,7 @@
        </section>
        <section class="section section--interests" id="other-interests">
         <h2>Other Interests</h2>
-        <article class="entry" id="interest-biology" data-cv-summary="University of Porto · Hands-on laboratory course in DNA sequencing, plasmid engineering and transfection.">
+        <article class="entry" id="interest-biology" data-cv-summary="Hands-on laboratory course in DNA sequencing, plasmid engineering and transfection.">
          <div class="entry__header">
           <h3>
            <a href="https://www.up.pt/fmup/en/study/lifelong-learning/study-programmes/fmup/1208/">Essential Molecular Biology - 'Hands On' Laboratory Course in Molecular Biology</a>
