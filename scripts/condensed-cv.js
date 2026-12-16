@@ -168,7 +168,9 @@
   for (const original of entries) {
     const article = element('article');
     article.append(heading(text(original.querySelector('h3')), text(original.querySelector('.entry__header > span'))));
-    article.append(element('p', text(original.querySelector('.entry__org')).replace(' - Coimbra, Portugal', ''), 'degree__institution'));
+    const institution = original.querySelector('.entry__org').cloneNode(true);
+    institution.className = 'degree__institution';
+    article.append(institution);
     const score = original.querySelector('.degree__score');
     if (score) {
       const shortScore = score.cloneNode(true);
@@ -218,7 +220,7 @@
   linkPhrase(boardgamesCopy, 'InvictaCon 2026', boardgamesSource.querySelector('a[href*="invictacon"]'));
   boardgames.append(boardgamesCopy);
   interests.append(biology, service, boardgames);
-  left.append(element('h2', 'Awards'));
+  left.append(element('h2', text(document.querySelector('#awards > h2'))));
   const awards = element('div', '', 'awards');
   for (const original of document.querySelectorAll('#awards > .award')) {
     const article = element('article');

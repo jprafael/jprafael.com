@@ -93,8 +93,8 @@ h2,h3,h4,.heading,.org { break-after: avoid; }
 .supporting h3 { font-size: 8.5pt; line-height: 1.25; }
 .supporting p { margin-top: .75mm; }
 .interests article + article, .references article + article { margin-top: 1.5mm; }
-.awards article + article { margin-top: .75mm; }
-.awards ul { margin: .5mm 0 0; padding: 0; list-style: none; }
+.awards article + article { margin-top: .5mm; }
+.awards ul { margin: .25mm 0 0; padding: 0; list-style: none; }
 .awards li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2mm; }
 .award__dates { color: #596562; font-size: 7.5pt; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .supporting article { break-inside: avoid; }
