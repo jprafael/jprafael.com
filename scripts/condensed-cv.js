@@ -40,9 +40,11 @@
   };
   const role = (source) => {
     const article = element('article', '', 'role');
+    const org = source.querySelector('.entry__org').cloneNode(true);
+    org.className = 'org';
     article.append(
       heading(text(source.querySelector('h3')), text(source.querySelector('.entry__header > span'))),
-      element('p', text(source.querySelector('.entry__org')), 'org'),
+      org,
       element('p', summary(source)),
     );
     return article;
@@ -83,7 +85,7 @@
     element('h2', 'Work Experience'),
     role(upperDelta),
     element('h2', `Recent projects · ${text(upperDelta.querySelector('.entry__org'))}`),
-    ...projects.slice(0, 5).map(project),
+    ...projects.slice(0, 7).map(project),
     element('footer', `${name} · 1 / 2`),
   );
 
@@ -91,32 +93,132 @@
   const label = element('div', '', 'page-label');
   label.append(element('span', name), element('span', 'Professional experience & education'));
   second.append(label, element('h2', `Earlier projects · ${text(upperDelta.querySelector('.entry__org'))}`));
-  second.append(...projects.slice(5).map(project), element('h2', 'Additional experience'));
-  for (const id of ['role-powercall', 'role-feedzai', 'role-coimbra']) {
+  second.append(...projects.slice(7).map(project), element('h2', 'Additional experience'));
+  for (const id of ['role-powercall', 'role-feedzai']) {
     const original = document.getElementById(id);
     second.append(role(original), skills(original.querySelector('.project__skills')));
   }
-  second.append(element('h2', 'Education & certification'));
+  second.append(element('h2', 'Academic Appointments'));
+  const academic = element('div', '', 'academic');
+  const research = document.getElementById('role-coimbra');
+  const researchEntry = element('article');
+  researchEntry.append(
+    heading(`${text(research.querySelector('h3'))} · University of Coimbra / CISUC`, text(research.querySelector('.entry__header > span'))),
+    element('p', summary(research)),
+  );
+  const internship = document.getElementById('role-ut-austin');
+  const internEntry = element('article');
+  internEntry.append(
+    heading(`${text(internship.querySelector('h3'))} · UT Austin`, text(internship.querySelector('.entry__header > span'))),
+    element('p', summary(internship)),
+  );
+  // Reuse the academic source links in their shorter descriptions.
+  const linkPhrase = (container, phrase, sourceLink) => {
+    if (!sourceLink) throw new Error(`Missing source link: ${phrase}`);
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const index = node.textContent.indexOf(phrase);
+      if (index < 0) continue;
+      const tail = node.splitText(index);
+      tail.splitText(phrase.length);
+      const link = element('a', phrase);
+      link.href = sourceLink.href;
+      tail.replaceWith(link);
+      return;
+    }
+    throw new Error(`Missing condensed phrase: ${phrase}`);
+  };
+  linkPhrase(researchEntry, 'University of Coimbra', research.querySelector('a[href="http://www.uc.pt/en"]'));
+  linkPhrase(researchEntry, 'CISUC', research.querySelector('a[href="https://cisuc.dei.uc.pt"]'));
+  linkPhrase(researchEntry, 'Aeminium runtime', research.querySelector('a[href="https://github.com/organizations/AEminium"]'));
+  linkPhrase(researchEntry, 'CMU-PT/SE/0038/2008', research.querySelector('a[href*="idProjecto"]'));
+  linkPhrase(researchEntry, 'Prof. Bruno Miguel Brás Cabral', research.querySelector('a[href*="bcabral"]'));
+  linkPhrase(internEntry, 'UT Austin', internship.querySelector('.entry__org a'));
+  linkPhrase(internEntry, 'UT Austin | Portugal', internship.querySelector('p:not(.entry__org) a'));
+  academic.append(researchEntry, internEntry);
+  second.append(academic);
+
+  second.append(element('h2', 'Publications'));
+  const publications = element('div', '', 'publications');
+  for (const original of document.querySelectorAll('#publications > .publication')) {
+    const article = element('article');
+    const title = original.querySelector('h3 a').cloneNode(true);
+    const citation = element('span');
+    citation.append(title, document.createTextNode(` — ${summary(original)}`));
+    article.append(citation, original.querySelector('.publication__dates').cloneNode(true));
+    publications.append(article);
+  }
+  second.append(publications);
+
+  const supporting = element('div', '', 'supporting');
+  const left = element('div');
+  const right = element('div');
+  left.append(element('h2', 'Education'));
   const education = element('div', '', 'education');
   const entries = [...document.querySelectorAll('.section--education > .entry')];
-  const certification = [...document.querySelectorAll('main > .section')]
-    .find((section) => text(section.querySelector('h2')) === 'Certifications');
-  entries.push(...certification.querySelectorAll('.entry'));
   for (const original of entries) {
     const article = element('article');
     article.append(heading(text(original.querySelector('h3')), text(original.querySelector('.entry__header > span'))));
-    const details = [text(original.querySelector('.entry__org'))];
-    const courseSkills = original.querySelector('.course__skills');
-    if (courseSkills) details.push(text(courseSkills).replace(/^Skills:\s*/, ''));
-    const thesis = original.querySelector('#project-thesis');
-    if (thesis) {
-      details.push(`Thesis: ${text(thesis.querySelector('h5'))}.`);
-      details.push(...[...thesis.querySelectorAll('p:not(.project__skills)')].map(text));
+    article.append(element('p', text(original.querySelector('.entry__org')).replace(' - Coimbra, Portugal', ''), 'degree__institution'));
+    const score = original.querySelector('.degree__score');
+    if (score) {
+      const shortScore = score.cloneNode(true);
+      shortScore.querySelector('.grade__label').textContent = 'ECTS average';
+      article.append(shortScore);
     }
-    article.append(element('p', details.join(' · '), 'skills'));
+    const thesis = original.querySelector('.degree__thesis');
+    if (thesis) {
+      const subsection = element('div', '', 'degree__thesis');
+      const thesisTitle = element('h4', 'Thesis: ', 'degree__thesis-title');
+      thesisTitle.append(thesis.querySelector('.degree__thesis-title a').cloneNode(true));
+      subsection.append(
+        thesisTitle,
+        thesis.querySelector('.degree__score').cloneNode(true),
+      );
+      article.append(subsection);
+    }
     education.append(article);
   }
-  second.append(education, element('footer', `${name} · 2 / 2`));
+  left.append(education);
+  const references = element('div', '', 'references');
+  for (const original of document.querySelectorAll('#references > .reference')) {
+    const article = element('article');
+    article.append(original.querySelector('h3').cloneNode(true));
+    const relationship = original.querySelectorAll('p')[1];
+    article.append(relationship.cloneNode(true), original.querySelector('.reference__contact').cloneNode(true));
+    references.append(article);
+  }
+
+  right.append(element('h2', 'Other Interests'));
+  const interests = element('div', '', 'interests');
+  const biology = element('article');
+  const biologySource = document.getElementById('interest-biology');
+  biology.append(heading('Essential Molecular Biology', text(biologySource.querySelector('.entry__header > span'))), element('p', summary(biologySource)));
+  linkPhrase(biology.querySelector('h3'), 'Essential Molecular Biology', biologySource.querySelector('.entry__header h3 a'));
+  linkPhrase(biology.querySelector('p'), 'University of Porto', biologySource.querySelector('.entry__org a'));
+  const service = element('article');
+  service.append(element('h3', 'Student Representation'));
+  service.append(document.querySelector('#interest-service > p').cloneNode(true));
+  const boardgames = element('article');
+  const boardgamesSource = document.getElementById('interest-boardgames');
+  boardgames.append(heading(text(boardgamesSource.querySelector('h3')), text(boardgamesSource.querySelector('.entry__header > span'))));
+  const boardgamesCopy = element('p', summary(boardgamesSource));
+  linkPhrase(boardgamesCopy, 'Grupo de Boardgamers do Porto', boardgamesSource.querySelector('a[href="https://boardgamersporto.com/"]'));
+  linkPhrase(boardgamesCopy, 'InvictaCon 2026', boardgamesSource.querySelector('a[href*="invictacon"]'));
+  boardgames.append(boardgamesCopy);
+  interests.append(biology, service, boardgames);
+  left.append(element('h2', 'Awards'));
+  const awards = element('div', '', 'awards');
+  for (const original of document.querySelectorAll('#awards > .award')) {
+    const article = element('article');
+    article.append(original.querySelector('h3').cloneNode(true), original.querySelector('ul').cloneNode(true));
+    awards.append(article);
+  }
+  left.append(awards, element('h2', 'Languages'), element('p', 'Portuguese: C2 · English: C2 (CEFR; all skills).'));
+  right.append(interests, element('h2', 'References Available For Contact'), references);
+  supporting.append(left, right);
+  second.append(supporting, element('footer', `${name} · 2 / 2`));
 
   // Build first, then replace: an incomplete summary fails without removing the
   // original CV, and all content remains escaped through textContent.

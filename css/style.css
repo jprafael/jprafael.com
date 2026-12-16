@@ -1,5 +1,27 @@
 * { box-sizing: border-box; }
 
+.company-link { display: flex; align-items: center; justify-content: space-between; gap: 24px; color: inherit; text-decoration: none; line-height: 1.3; }
+.company-link img { display: block; flex-shrink: 0; width: auto; height: 24px; }
+.company-link--upper-delta img { height: 30px; }
+.company-link__name { order: -1; }
+.company-link:hover .company-link__name { text-decoration: underline; text-underline-offset: 3px; }
+.company-link:focus-visible { outline: 2px solid #245c4e; outline-offset: 4px; }
+.publication__header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 12px 24px; }
+.publication__dates { color: #596562; font-size: .875em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.award li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 12px 24px; }
+.award__dates { color: #596562; font-size: .875em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.content a:not(.company-link) { color: inherit; text-decoration-color: #b1c2ba; text-underline-offset: 3px; }
+.table-scroll { overflow-x: auto; }
+.language-table { width: 100%; border-collapse: collapse; text-align: center; }
+.language-table caption { caption-side: bottom; text-align: left; padding-top: 12px; font-size: .875em; color: #596562; }
+.language-table th, .language-table td { padding: 10px 12px; border-bottom: 1px solid #dce2df; }
+.language-table th { font-weight: 600; }
+.language-table th[scope="row"], .language-table th[rowspan="2"]:first-child { text-align: left; }
+@media print {
+  .company-link img { height: 3.5mm; }
+  .company-link--upper-delta img { height: 4.5mm; }
+}
+
 /* The website is an editorial CV; printing uses its own compact layout below. */
 @media screen {
   :root {
@@ -36,7 +58,6 @@
     font-size: clamp(3.5rem, 7vw, 5.5rem);
     font-weight: 400;
     line-height: 1.05;
-    letter-spacing: -0.055em;
   }
   .eyebrow {
     margin: 0;
@@ -107,20 +128,29 @@
     letter-spacing: -0.012em;
   }
   .section:nth-child(2) > p { color: var(--muted); line-height: 1.9; }
-  .experience-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; padding: 0; margin: 0; list-style: none; font-size: 0.9375rem; }
 
   .entry { min-width: 0; }
-  .entry + .entry { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--ink); }
+  .entry + .entry { margin-top: 48px; padding-top: 36px; }
+  :is(.section--education, .section--academic, .section--interests) > .entry + .entry { margin-top: 24px; padding-top: 0; }
   .entry__header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
   .entry h3 { margin: 0; font-size: 1.5rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.025em; }
   .entry__header > span { flex-shrink: 0; color: var(--muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
-  .entry__org { margin: 6px 0 22px; color: var(--accent); font-size: 1rem; font-weight: 600; }
+  .entry__org { margin: 2px 0 22px; color: var(--accent); font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
   .entry > ul { margin: 0; padding-left: 18px; }
   .entry > ul li { padding-left: 4px; }
   .entry > ul li + li { margin-top: 10px; }
   .entry > ul li::marker { color: #8a9690; }
   .section--education .entry h3 { font-size: 1.125rem; line-height: 1.5; letter-spacing: -0.01em; }
-  .section--education .entry__org { margin-bottom: 12px; font-size: 0.9375rem; }
+  .section--education .entry__org, .section--interests .entry__org { margin-bottom: 12px; font-size: 0.9375rem; }
+  .section--education .degree__score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 0; font-size: .9375rem; line-height: 1.5; }
+  .grade__label { color: #596562; font-weight: 500; }
+  .grade__value { color: #202b2a; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .grade__scale { color: #596562; font-size: .875em; font-weight: 400; }
+  .degree__thesis { margin-top: 20px; padding-left: 18px; border-left: 2px solid var(--rule); }
+  .degree__thesis-label { margin: 0 0 4px; color: var(--muted); font-size: .875rem; font-weight: 500; }
+  .degree__thesis-title { margin: 0; font-size: 1rem; line-height: 1.5; font-weight: 600; }
+  .degree__thesis-description { margin: 8px 0 0; color: #3e4b47; }
+  .degree__skills { margin: 12px 0 0; color: var(--muted); font-size: .875rem; line-height: 1.5; }
 
   .entry__projects { margin-top: 36px; }
   .entry__projects > h4 { margin: 0 0 18px; color: var(--muted); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; }
@@ -134,6 +164,22 @@
   .project .project__skills { margin-top: 18px; }
   .project__skills strong, .course__skills strong { font-weight: 600; }
   .course__skills { margin: 12px 0 0; }
+  .expertise-group + .expertise-group { margin-top: 24px; }
+  .expertise-group h3, .reference h3, .award h3 { margin: 0 0 8px; font-size: 1.125rem; font-weight: 600; }
+  .award + .award { margin-top: 24px; }
+  .award ul { margin: 0; padding: 0; list-style: none; }
+  .award li + li { margin-top: 6px; }
+  .publication + .publication { margin-top: 24px; }
+  .publication h3 { margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
+  .publication p { margin: 4px 0 0; }
+  .publication__authors { font-size: .9375rem; color: var(--muted); }
+  .expertise-group ul { margin: 0; padding-left: 18px; }
+  .reference + .reference { margin-top: 24px; }
+  .reference p { margin: 4px 0 0; }
+  .reference__contact { overflow-wrap: anywhere; }
+  .section--interests .entry h3 { font-size: 1.125rem; }
+  .section--interests .entry > p:not(.entry__org) { margin-top: 8px; }
+  .language-table { font-size: .9375rem; min-width: 560px; }
 
   @media (min-width: 1280px) {
     .section > h2 { position: sticky; top: 32px; float: left; margin-left: -210px; }
@@ -158,7 +204,6 @@
     .section { padding: 28px 0; }
     .section > h2 { position: static; width: auto; margin: 0 0 18px; font-size: 0.875rem; }
     .section:first-child > p { font-size: 1.1875rem; }
-    .experience-summary { grid-template-columns: 1fr; gap: 6px; }
     .entry__header { flex-direction: column; gap: 4px; }
     .entry h3 { font-size: 1.375rem; }
     .entry__org { margin-bottom: 18px; }
@@ -205,7 +250,6 @@
     font-size: 32pt;
     font-weight: 400;
     line-height: 1.1;
-    letter-spacing: -0.035em;
   }
   .eyebrow { margin: 0; color: #245c4e; font-size: 9pt; }
   .hero__meta { display: flex; flex-wrap: wrap; gap: 2mm 5mm; margin-bottom: 2mm; color: #596562; font-size: 9pt; }
@@ -218,7 +262,6 @@
   .icons a::after { content: attr(href); }
   .icons a[href^="mailto:"]::after { content: none; }
   .icons a[href^="mailto:"] .icons__label { display: inline; }
-  .content a[href^="http"]::after { content: " (" attr(href) ")"; overflow-wrap: anywhere; }
   .content { padding-top: 4mm; }
   .section { margin-bottom: 4mm; padding-top: 3mm; border-top: 0.4pt solid #dce2df; }
   .section:first-child { padding-top: 0; border-top: 0; }
@@ -234,14 +277,24 @@
   p { margin: 1.5mm 0; }
   ul { margin: 1.5mm 0; padding-left: 4mm; }
   li + li { margin-top: 1mm; }
-  .experience-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1mm 5mm; margin: 0; padding: 0; list-style: none; font-size: 9pt; }
-  .experience-summary li + li { margin-top: 0; }
-  .entry + .entry { margin-top: 5mm; padding-top: 4mm; border-top: 0.5pt solid #202b2a; }
+  .entry + .entry { margin-top: 5mm; padding-top: 4mm; }
+  :is(.section--education, .section--academic, .section--interests) > .entry + .entry { margin-top: 3mm; padding-top: 0; }
   .entry__header { display: flex; justify-content: space-between; align-items: baseline; gap: 5mm; }
   .entry h3 { margin: 0; font-size: 12pt; font-weight: 600; line-height: 1.35; }
   .section--education .entry h3 { font-size: 10pt; }
   .entry__header > span { flex-shrink: 0; color: #596562; font-size: 8.5pt; white-space: nowrap; }
-  .entry__org { margin: 1mm 0 2mm; color: #245c4e; font-size: 9.5pt; font-weight: 600; }
+  .entry__org { margin: 0 0 2mm; color: #245c4e; font-size: 10.5pt; font-weight: 600; }
+  .section--education .entry__org { margin-bottom: 1.5mm; }
+  .section--interests .entry__org { margin-bottom: 1.5mm; font-size: 9.5pt; }
+  .section--education .degree__score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3mm; margin: 1mm 0 0; font-size: 9pt; }
+  .grade__label { color: #596562; font-weight: 500; }
+  .grade__value { color: #202b2a; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .grade__scale { color: #596562; font-size: .875em; font-weight: 400; }
+  .degree__thesis { margin-top: 2.5mm; padding-left: 3mm; border-left: .6pt solid #dce2df; }
+  .degree__thesis-label { margin: 0 0 .5mm; color: #596562; font-size: 8.5pt; font-weight: 500; }
+  .degree__thesis-title { margin: 0; font-size: 9.5pt; line-height: 1.35; font-weight: 600; }
+  .degree__thesis-description { margin: 1mm 0 0; }
+  .degree__skills { margin: 1.5mm 0 0; color: #596562; font-size: 8.5pt; line-height: 1.4; }
   .entry__projects { margin-top: 3mm; }
   .entry__projects > h4 { margin: 0 0 2mm; color: #596562; font-size: 8.5pt; font-weight: 500; text-transform: uppercase; letter-spacing: 0.07em; }
   .project { padding-top: 2.5mm; margin-bottom: 3.5mm; border-top: 0.4pt solid #dce2df; }
@@ -252,6 +305,26 @@
   .project p { margin: 1.5mm 0 0; }
   .project__skills, .course__skills { color: #596562; font-size: 8.5pt; line-height: 1.4; }
   .project__skills strong, .course__skills strong { font-weight: 600; }
+  .expertise-group { break-inside: avoid-page; }
+  .expertise-group + .expertise-group { margin-top: 2mm; }
+  .expertise-group h3, .reference h3, .award h3 { margin: 0 0 1mm; font-size: 10pt; font-weight: 600; }
+  .award { break-inside: avoid-page; }
+  .award + .award { margin-top: 2mm; }
+  .award ul { margin: 0; padding: 0; list-style: none; }
+  .publication { break-inside: avoid-page; }
+  .publication + .publication { margin-top: 3mm; }
+  .publication h3 { margin: 0; font-size: 10pt; font-weight: 600; line-height: 1.35; }
+  .publication p { margin: .75mm 0 0; }
+  .publication__authors { font-size: 9pt; color: #596562; }
+  .expertise-group ul { margin: 1mm 0 0; font-size: 9pt; }
+  .expertise-group li + li { margin-top: .5mm; }
+  .reference { break-inside: avoid-page; }
+  .section--references, .section--education > .entry, .section--interests > .entry { break-inside: avoid-page; }
+  .reference + .reference { margin-top: 3mm; }
+  .reference p { margin: .75mm 0 0; }
+  .language-table { font-size: 9pt; break-inside: avoid-page; }
+  .language-table th, .language-table td { padding: 2mm; }
+  .language-table caption { padding-top: 2mm; }
   h2, h3, h4, h5, .entry__header, .entry__org, .project__header { break-after: avoid-page; }
   .entry__header, .project__header { break-inside: avoid-page; }
   .entry > p, .project p, li { break-inside: avoid-page; }
