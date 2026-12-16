@@ -49,16 +49,6 @@
     );
     return article;
   };
-  const project = (source) => {
-    const article = element('article', '', 'project');
-    article.dataset.sourceId = source.id;
-    article.append(
-      heading(text(source.querySelector('h5')), text(source.querySelector('.project__dates')), 'h4'),
-      element('p', summary(source)),
-      skills(source.querySelector('.project__skills')),
-    );
-    return article;
-  };
 
   const name = text(document.querySelector('h1'));
   const first = element('section', '', 'sheet');
@@ -80,26 +70,39 @@
   }
   header.append(identity, contacts, document.querySelector('.face').cloneNode(true));
   const upperDelta = document.getElementById('role-upper-delta');
-  const projects = [...upperDelta.querySelectorAll('.project')];
+  const upperDeltaEntry = role(upperDelta);
+  upperDeltaEntry.querySelector('p:not(.org)').replaceWith(upperDelta.querySelector(':scope > ul').cloneNode(true));
+  const projectDetails = element('aside', '', 'project-details');
+  const websiteLink = element('a', 'jprafael.com');
+  websiteLink.href = 'https://jprafael.com';
+  const detailsLine = element('p', 'For more details on each project visit');
+  detailsLine.append(element('br'), websiteLink);
+  const qrLink = element('a', '', 'project-details__qr');
+  qrLink.href = websiteLink.href;
+  const qr = element('img');
+  qr.src = 'image/website-qr.svg';
+  qr.alt = 'QR code linking to https://jprafael.com';
+  qr.width = 160;
+  qr.height = 160;
+  qrLink.append(qr);
+  projectDetails.append(qrLink, detailsLine);
   first.append(
     header,
     element('p', summary(document.querySelector('main > .section > p')), 'profile'),
     element('h2', 'Work Experience'),
-    role(upperDelta),
-    element('h2', `Recent projects · ${text(upperDelta.querySelector('.entry__org'))}`),
-    ...projects.slice(0, 7).map(project),
+    upperDeltaEntry,
+    projectDetails,
   );
 
   const second = element('section', '', 'sheet');
   const label = element('div', '', 'page-label');
   label.append(element('span', name), element('span', 'Professional experience & education'));
-  second.append(label, element('h2', `Earlier projects · ${text(upperDelta.querySelector('.entry__org'))}`));
-  second.append(...projects.slice(7).map(project), element('h2', 'Additional experience'));
+  second.append(label);
   for (const id of ['role-powercall', 'role-feedzai']) {
     const original = document.getElementById(id);
-    second.append(role(original));
+    first.append(role(original));
     const roleSkills = original.querySelector('.project__skills');
-    if (roleSkills) second.append(skills(roleSkills));
+    if (roleSkills) first.append(skills(roleSkills));
   }
   second.append(element('h2', 'Academic Appointments'));
   const academic = element('div', '', 'academic');
@@ -134,7 +137,7 @@
   };
   linkPhrase(researchEntry, 'University of Coimbra', research.querySelector('a[href="http://www.uc.pt/en"]'));
   for (const sourceLink of document.querySelectorAll('#role-feedzai li a')) {
-    linkPhrase(second, text(sourceLink), sourceLink);
+    linkPhrase(first, text(sourceLink), sourceLink);
   }
   linkPhrase(researchEntry, 'CISUC', research.querySelector('a[href="https://cisuc.dei.uc.pt"]'));
   linkPhrase(researchEntry, 'Aeminium runtime', research.querySelector('a[href="https://github.com/organizations/AEminium"]'));
@@ -154,6 +157,7 @@
     publications.append(article);
   }
   second.append(publications);
+  second.append(element('h2', 'Expertise'), document.querySelector('#expertise .expertise-columns').cloneNode(true));
 
   const supporting = element('div', '', 'supporting');
   const left = element('div');

@@ -24,7 +24,7 @@ h1 { margin: 1mm 0 2mm; font: 30pt/1.08 Georgia,serif; }
 .contacts i { width: 1em; flex-shrink: 0; font-style: normal; }
 .contacts i::before { margin: 0; }
 .contacts .contact-icon { width: 1em; height: 1em; flex-shrink: 0; margin: 0; }
-.profile { font: 10.5pt/1.4 Georgia,serif; margin: 3mm 0 4mm; }
+.profile { font: 10pt/1.35 Georgia,serif; margin: 2mm 0 3mm; }
 h2 { font-size: 8pt; color: #596562; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin: 3mm 0 2mm; padding-top: 2.5mm; border-top: .4pt solid #dce2df; }
 .heading { display: flex; justify-content: space-between; align-items: baseline; gap: 5mm; }
 .heading > span { flex-shrink: 0; color: #596562; font-size: 8pt; white-space: nowrap; }
@@ -38,7 +38,20 @@ h4 { font: 10.5pt/1.25 Georgia,serif; margin: 0; }
 .company-link:hover .company-link__name { text-decoration: underline; text-underline-offset: 3px; }
 .company-link:focus-visible { outline: 2px solid #245c4e; outline-offset: 4px; }
 .role { margin: 2.5mm 0; }
-.project { padding: 1.5mm 0; border-top: .4pt solid #dce2df; break-inside: avoid; }
+.role > ul { margin: 1.5mm 0 0; padding-left: 4mm; }
+.role > ul li + li { margin-top: .6mm; }
+.sheet:first-child .role { font-size: 9pt; line-height: 1.3; }
+.project-details { display: flex; align-items: center; gap: 2mm; margin: 1mm 0 2mm; break-inside: avoid; }
+.project-details p { margin: 0; font-size: 8pt; color: #596562; }
+.project-details p a { text-decoration: underline; text-decoration-color: #b1c2ba; text-underline-offset: 1px; }
+.project-details__qr { display: block; flex-shrink: 0; }
+.project-details__qr img { display: block; width: 14mm; height: 14mm; }
+.expertise-columns { columns: 2; column-gap: 6mm; font-size: 8pt; line-height: 1.3; }
+.expertise-group { break-inside: avoid; }
+.expertise-group + .expertise-group { margin-top: 2mm; }
+.expertise-group h3 { font-size: 9pt; }
+.expertise-group ul { margin: .75mm 0 0; padding-left: 3.5mm; }
+.expertise-group li + li { margin-top: .4mm; }
 .skills { color: #596562; font-size: 8pt; line-height: 1.35; }
 .page-label { display: flex; justify-content: space-between; color: #596562; font-size: 8pt; padding-bottom: 2mm; border-bottom: .6pt solid #202b2a; margin-bottom: 3mm; }
 .sheet + .sheet { break-before: page; }
@@ -55,8 +68,6 @@ h4 { font: 10.5pt/1.25 Georgia,serif; margin: 0; }
 .supporting .degree__thesis .degree__thesis-title { display: inline; margin: 0; font: inherit; }
 .education .degree__thesis .degree__score { display: inline-flex; margin: 0 0 0 2mm; }
 h2,h3,h4,.heading,.org { break-after: avoid; }
-.sheet + .sheet .project { padding: 1mm 0; }
-.sheet + .sheet .project p { margin-top: 1mm; }
 .sheet + .sheet .role { margin: 1mm 0; }
 .sheet + .sheet h2 { margin: 1mm 0 1mm; padding-top: .75mm; }
 .sheet + .sheet .education article { margin-top: 1.5mm; }
@@ -73,8 +84,6 @@ h2,h3,h4,.heading,.org { break-after: avoid; }
 .publications article { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4mm; margin-top: .5mm; break-inside: avoid; }
 .publication__dates { color: #596562; font-size: 7.5pt; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .publications a { font-weight: 600; text-decoration: underline; text-decoration-color: #b1c2ba; text-underline-offset: 1px; }
-.sheet:first-child .project { padding: 1mm 0; }
-.sheet:first-child .project p { margin-top: 1mm; }
 .supporting { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5mm; }
 .supporting { font-size: 8pt; line-height: 1.28; }
 .supporting h2 { font-size: 7.5pt; }
